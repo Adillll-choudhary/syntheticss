@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F7F5;
+  --surface-card: #FFFFFF;
+  --surface-soft: #EFF2F5;
+  --border-hairline: #E2E6EB;
+  --brand-navy: #0B1F3A;
+  --brand-teal: #1B6B88;
+  --brand-green: #7BA83B;
+  --brand-green-hover: #658D2E;
+  --text-ink: #0B1F3A;
+  --text-muted: #64748B;
+}
+
+@theme inline {
+  --color-canvas: #F7F7F5;
+  --color-navy: #0B1F3A;
+  --color-teal: #1B6B88;
+  --color-lime-brand: #7BA83B;
+  --color-lime-hover: #658D2E;
+
+  --font-heading: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F7F7F5;
+  color: #0B1F3A;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
