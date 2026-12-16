@@ -12,8 +12,8 @@ import type { ReactNode } from "react";
 
 /**
  * Wraps post-hero page sections so the tactile looped & knotted spun thread
- * begins strictly AFTER the hero section and draws smoothly down toward the footer
- * with scroll progress and subtle horizontal mouse sway.
+ * begins strictly AFTER the hero section and stays safely inside the outer
+ * margin gutters—never crossing over cards, text, or buttons.
  */
 export function PostHeroThreadWrapper({ children }: { children: ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,8 +30,8 @@ export function PostHeroThreadWrapper({ children }: { children: ReactNode }) {
 
   const mouseRatio = useMotionValue(0);
   const smoothMouseX = useSpring(mouseRatio, { stiffness: 55, damping: 18 });
-  const swayPrimary = useTransform(smoothMouseX, [-1, 1], [-12, 12]);
-  const swayPly = useTransform(smoothMouseX, [-1, 1], [10, -10]);
+  const swayPrimary = useTransform(smoothMouseX, [-1, 1], [-8, 8]);
+  const swayPly = useTransform(smoothMouseX, [-1, 1], [6, -6]);
 
   const drawProgress = useTransform(smoothProgress, [0, 1], [0.02, 1]);
   const shuttleY = useTransform(smoothProgress, [0, 1], ["12%", "92%"]);
@@ -46,67 +46,58 @@ export function PostHeroThreadWrapper({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, [mouseRatio]);
 
-  // Starts cleanly at the top of the post-hero wrapper (after Hero & Marquee)
-  const DESKTOP_THREAD =
-    "M 64 16 " +
-    "C 18 110, 114 210, 56 320 " +
-    "C 22 390, 88 470, 128 530 " +
-    // Left-margin curlicue loop
-    "C 182 592, 112 680, 62 640 " +
-    "C 24 610, 74 548, 108 602 " +
-    // Sweep across section transition to right lane
-    "C 164 695, 220 820, 540 855 " +
-    "C 880 890, 1265 870, 1368 960 " +
-    // Right-margin curlicue loop
-    "C 1418 1002, 1412 1085, 1352 1082 " +
-    "C 1300 1079, 1306 1012, 1364 1028 " +
-    "C 1416 1044, 1394 1180, 1344 1260 " +
-    // Figure-8 bow knot on right margin
-    "C 1316 1305, 1396 1322, 1398 1284 " +
-    "C 1400 1246, 1316 1286, 1348 1350 " +
-    "C 1384 1420, 1398 1580, 1360 1710 " +
-    // Flowing drape back to left lane
-    "C 1315 1840, 1040 1875, 720 1895 " +
-    "C 390 1915, 115 1935, 58 2035 " +
-    // Second left-margin loop + figure-8 knot
-    "C 16 2110, 108 2175, 126 2128 " +
-    "C 142 2086, 54 2084, 52 2170 " +
-    "C 50 2290, 26 2440, 72 2570 " +
-    "C 102 2645, 36 2685, 34 2640 " +
-    "C 32 2595, 104 2635, 76 2725 " +
-    // Final sweep down toward the Footer reaching hands
-    "C 42 2840, 420 2960, 720 3040 " +
-    "C 1010 3120, 1340 3170, 1372 3320 " +
-    "C 1396 3430, 1318 3510, 1358 3580 " +
-    "C 1388 3630, 1180 3710, 720 3780";
+  // Left outer gutter (x = 14..58 inside 1440px, clear of max-w-7xl at x = 80)
+  const DESKTOP_LEFT_THREAD =
+    "M 34 16 " +
+    "C 14 140, 52 260, 28 380 " +
+    "C 12 455, 56 510, 48 560 " +
+    "C 42 602, 14 580, 26 532 " +
+    "C 36 492, 54 640, 32 820 " +
+    "C 14 980, 52 1140, 34 1320 " +
+    "C 18 1440, 56 1510, 46 1565 " +
+    "C 36 1615, 14 1585, 28 1538 " +
+    "C 40 1498, 52 1700, 30 1940 " +
+    "C 14 2120, 54 2280, 32 2480 " +
+    "C 16 2595, 56 2660, 46 2715 " +
+    "C 36 2765, 16 2735, 28 2690 " +
+    "C 40 2650, 52 2900, 32 3220 " +
+    "C 16 3460, 48 3640, 34 3780";
 
+  // Right outer gutter (x = 1384..1426 inside 1440px, clear of max-w-7xl at x = 1360)
+  const DESKTOP_RIGHT_THREAD =
+    "M 1406 24 " +
+    "C 1424 180, 1388 320, 1408 480 " +
+    "C 1426 610, 1386 670, 1396 720 " +
+    "C 1404 762, 1426 736, 1412 690 " +
+    "C 1400 652, 1388 860, 1408 1080 " +
+    "C 1424 1260, 1388 1440, 1406 1640 " +
+    "C 1424 1765, 1386 1830, 1396 1885 " +
+    "C 1404 1930, 1426 1900, 1412 1855 " +
+    "C 1400 1815, 1388 2060, 1408 2320 " +
+    "C 1424 2560, 1388 2780, 1406 3040 " +
+    "C 1422 3280, 1392 3540, 1406 3780";
+
+  // Mobile left outer rail (x = 4..11 inside 390px, strictly clear of px-4 = 16px cards/buttons)
   const MOBILE_THREAD =
-    "M 20 16 " +
-    "C 6 140, 42 240, 18 360 " +
-    "C 6 420, 48 470, 26 520 " +
-    "C 8 555, 44 555, 28 508 " +
-    "C 14 465, 12 620, 22 780 " +
-    "C 36 920, 340 950, 368 1080 " +
-    "C 386 1160, 342 1190, 362 1235 " +
-    "C 382 1280, 342 1300, 368 1390 " +
-    "C 384 1580, 364 1880, 356 2110 " +
-    "C 344 2280, 40 2320, 22 2480 " +
-    "C 8 2610, 48 2670, 22 2740 " +
-    "C 10 2920, 18 3260, 28 3560 " +
-    "C 46 3760, 348 3820, 368 4060 " +
-    "C 382 4260, 360 4460, 195 4580";
+    "M 7 16 " +
+    "C 4 220, 11 440, 7 680 " +
+    "C 4 920, 11 1160, 7 1420 " +
+    "C 4 1680, 11 1940, 7 2220 " +
+    "C 4 2500, 11 2780, 7 3080 " +
+    "C 4 3380, 11 3680, 7 4000 " +
+    "C 4 4260, 10 4440, 7 4580";
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative overflow-x-clip">
       <div
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
         aria-hidden="true"
       >
-        {/* Desktop Spun Thread SVG */}
+        {/* Desktop Margin-Safe Spun Thread SVG (only shown on xl+ where side gutters exist) */}
         <svg
           viewBox="0 0 1440 3800"
           preserveAspectRatio="xMidYMin slice"
-          className="hidden h-full w-full md:block"
+          className="hidden h-full w-full xl:block"
           fill="none"
         >
           <defs>
@@ -119,54 +110,51 @@ export function PostHeroThreadWrapper({ children }: { children: ReactNode }) {
           </defs>
 
           <path
-            d={DESKTOP_THREAD}
+            d={DESKTOP_LEFT_THREAD}
             stroke="#0B1F3A"
             strokeOpacity="0.08"
-            strokeWidth="2.4"
+            strokeWidth="2"
             strokeLinecap="round"
           />
 
           <motion.path
-            d={DESKTOP_THREAD}
+            d={DESKTOP_LEFT_THREAD}
             stroke="url(#yarnCoreD)"
-            strokeWidth="3.8"
+            strokeWidth="3.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{
-              pathLength: drawProgress,
-              x: swayPrimary,
-            }}
+            style={{ pathLength: drawProgress, x: swayPrimary }}
           />
-
           <motion.path
-            d={DESKTOP_THREAD}
+            d={DESKTOP_LEFT_THREAD}
             stroke="#FFFFFF"
-            strokeOpacity="0.52"
-            strokeWidth="1.25"
+            strokeOpacity="0.48"
+            strokeWidth="1.1"
             strokeDasharray="4 6"
             strokeLinecap="round"
-            style={{
-              pathLength: drawProgress,
-              x: swayPly,
-            }}
+            style={{ pathLength: drawProgress, x: swayPly }}
           />
 
           <motion.path
-            d={DESKTOP_THREAD}
-            stroke="#0B1F3A"
-            strokeOpacity="0.3"
-            strokeWidth="1.3"
-            strokeDasharray="3 8"
-            strokeDashoffset="4"
+            d={DESKTOP_RIGHT_THREAD}
+            stroke="url(#yarnCoreD)"
+            strokeWidth="2.8"
             strokeLinecap="round"
-            style={{
-              pathLength: drawProgress,
-              x: swayPrimary,
-            }}
+            strokeLinejoin="round"
+            style={{ pathLength: drawProgress, x: swayPly }}
+          />
+          <motion.path
+            d={DESKTOP_RIGHT_THREAD}
+            stroke="#FFFFFF"
+            strokeOpacity="0.45"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+            strokeLinecap="round"
+            style={{ pathLength: drawProgress, x: swayPrimary }}
           />
         </svg>
 
-        {/* Mobile Spun Thread SVG */}
+        {/* Mobile Margin-Safe Edge Thread SVG (strictly inside outer 11px gutter) */}
         <svg
           viewBox="0 0 390 4600"
           preserveAspectRatio="xMidYMin slice"
@@ -184,29 +172,18 @@ export function PostHeroThreadWrapper({ children }: { children: ReactNode }) {
           <motion.path
             d={MOBILE_THREAD}
             stroke="url(#yarnCoreM)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ pathLength: drawProgress }}
-          />
-
-          <motion.path
-            d={MOBILE_THREAD}
-            stroke="#FFFFFF"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-            strokeDasharray="3 5"
+            strokeWidth="2.4"
             strokeLinecap="round"
             style={{ pathLength: drawProgress }}
           />
         </svg>
 
-        {/* Right-rail subtle shuttle marker (fades in only after hero) */}
+        {/* Right-rail subtle shuttle marker */}
         <motion.div
           style={{ top: shuttleY, opacity: shuttleOpacity }}
-          className="fixed right-3 z-30 hidden lg:flex flex-col items-center"
+          className="fixed right-3 z-30 hidden xl:flex flex-col items-center"
         >
-          <div className="h-3.5 w-3.5 rounded-full border-2 border-white bg-[#7BA83B] shadow-md ring-2 ring-[#1B6B88]/30" />
+          <div className="h-3 w-3 rounded-full border-2 border-white bg-[#7BA83B] shadow-md ring-2 ring-[#1B6B88]/30" />
         </motion.div>
       </div>
 

@@ -1,50 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS } from "@/lib/companyData";
 import { CompanyLogo } from "./CompanyLogo";
-import { Reveal } from "./MotionPrimitives";
 
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0B1F3A] text-slate-300">
-      {/* Editorial Reaching Hands & Woven Thread Centerpiece with RADHE RADHE Background */}
-      <div className="relative overflow-hidden border-b border-white/10 bg-[#0B1F3A]">
-        <Reveal>
-          <div className="relative mx-auto flex h-48 w-full max-w-6xl items-center justify-center overflow-hidden bg-[#0B1F3A] sm:h-64 lg:h-80">
-            {/* Layer 1: Giant architectural background wordmark */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center select-none"
-            >
-              <span className="font-heading text-[12vw] font-extrabold uppercase leading-none tracking-[0.04em] text-white/[0.16] whitespace-nowrap xl:text-[152px]">
-                RADHE RADHE
-              </span>
-            </div>
-
-            {/* Layer 2: Direct sibling Image with mix-blend-lighten (no isolating wrapper) */}
-            <Image
-              src="/images/footer-hands-thread.webp"
-              alt="Fine-line reaching hands connected by woven green and teal textile thread"
-              fill
-              sizes="(max-width: 1152px) 100vw, 1152px"
-              className="object-cover object-center mix-blend-lighten"
-            />
-
-            {/* Layer 3: Subtle edge fade into #0B1F3A footer */}
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1F3A] via-transparent to-[#0B1F3A]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/45 via-transparent to-[#0B1F3A]/80"
-              aria-hidden="true"
-            />
-          </div>
-        </Reveal>
-      </div>
-
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}
