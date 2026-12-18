@@ -248,9 +248,16 @@ export function ContactFormClient() {
                     <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
                       {COMPANY_INFO.headOffice.label}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#64748B]">
-                      {COMPANY_INFO.headOffice.address}
-                    </p>
+                    <address className="mt-1 not-italic text-sm leading-relaxed text-[#64748B]">
+                      <a
+                        href={COMPANY_INFO.headOffice.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#1B6B88] hover:underline"
+                      >
+                        {COMPANY_INFO.headOffice.address}
+                      </a>
+                    </address>
                     <button
                       type="button"
                       onClick={() =>
@@ -281,9 +288,16 @@ export function ContactFormClient() {
                     <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
                       {COMPANY_INFO.manufacturingUnit.label}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#64748B]">
-                      {COMPANY_INFO.manufacturingUnit.address}
-                    </p>
+                    <address className="mt-1 not-italic text-sm leading-relaxed text-[#64748B]">
+                      <a
+                        href={COMPANY_INFO.manufacturingUnit.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#1B6B88] hover:underline"
+                      >
+                        {COMPANY_INFO.manufacturingUnit.address}
+                      </a>
+                    </address>
                     <button
                       type="button"
                       onClick={() =>
@@ -341,9 +355,12 @@ export function ContactFormClient() {
                       <div className="text-xs font-medium text-[#64748B]">
                         Phone / WhatsApp
                       </div>
-                      <div className="mt-0.5 font-mono text-sm font-semibold text-[#0B1F3A]">
-                        {COMPANY_INFO.phonePlaceholder}
-                      </div>
+                      <a
+                        href={COMPANY_INFO.telHref}
+                        className="mt-0.5 inline-block font-mono text-sm font-semibold text-[#0B1F3A] hover:text-[#1B6B88]"
+                      >
+                        {COMPANY_INFO.phoneDisplay}
+                      </a>
                     </div>
                   </div>
                 </div>

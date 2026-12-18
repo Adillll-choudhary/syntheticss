@@ -17,10 +17,26 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { LineReveal, Reveal } from "@/components/MotionPrimitives";
 
+import { SITE_URL } from "@/lib/companyData";
+
 export const metadata: Metadata = {
-  title: "About & Three-Generation Legacy",
+  title: "Three-Generation Legacy Since 2000",
   description:
-    "Founded in 2000 by Mr. Manakchand Rameshwar Agarwal and led by Director Mr. Hitesh Agarwal—over 25 years of textile manufacturing excellence in Mumbai & Bhiwandi.",
+    "Founded in 2000 by Mr. Manakchand Rameshwar Agarwal and led by Director Mr. Hitesh Agarwal—over 25 years of grey fabric manufacturing in Bhiwandi & Mumbai.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "Three-Generation Legacy Since 2000 | Radhe Radhe Synthetics",
+    description:
+      "Over 25 years of grey (unfinished) fabric manufacturing stewardship in Bhiwandi & Mumbai.",
+    url: `${SITE_URL}/about`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Three-Generation Legacy Since 2000 | Radhe Radhe Synthetics",
+    description:
+      "Over 25 years of grey (unfinished) fabric manufacturing stewardship in Bhiwandi & Mumbai.",
+  },
 };
 
 const VALUE_ICONS = [ShieldCheck, Scale, Handshake, Sparkles] as const;
@@ -31,8 +47,9 @@ export default function AboutPage() {
       <PageHeader
         pillLabel="Three-Generation Legacy"
         title="Over Two Decades of Textile Trust Since 2000."
-        description="Founded on family integrity and built into a 124-machine manufacturing enterprise serving India's apparel and fabric conversion ecosystem."
+        description="Founded on family integrity and built into a 100-loom weaving and 24-machine circular knitting enterprise serving India's apparel and fabric conversion ecosystem."
         currentPage="About"
+        path="/about"
       />
 
       {/* Editorial Story & Milestones */}

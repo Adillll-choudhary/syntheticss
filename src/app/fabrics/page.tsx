@@ -3,10 +3,26 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { FabricsCatalogClient } from "@/components/pages/FabricsCatalogClient";
 
+import { SITE_URL } from "@/lib/companyData";
+
 export const metadata: Metadata = {
-  title: "Grey Fabrics Portfolio",
+  title: "Grey Shirting & Knitted Fabrics Catalog",
   description:
-    "Exclusively manufacturing and supplying grey (unfinished) Fancy Grey Shirting Fabrics (100 Sulzer & Rapier looms) and Grey Circular Knitted Fabrics.",
+    "Bulk unfinished grey woven fancy shirting (500 kg MOQ) and circular knitted polyester & cotton fabrics (1 Tonne MOQ) from Bhiwandi.",
+  alternates: { canonical: "/fabrics" },
+  openGraph: {
+    title: "Grey Shirting & Knitted Fabrics Catalog | Radhe Radhe Synthetics",
+    description:
+      "Bulk unfinished grey woven shirting (500 kg MOQ) and circular knitted fabrics (1 Tonne MOQ).",
+    url: `${SITE_URL}/fabrics`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Grey Shirting & Knitted Fabrics Catalog | Radhe Radhe Synthetics",
+    description:
+      "Bulk unfinished grey woven shirting (500 kg MOQ) and circular knitted fabrics (1 Tonne MOQ).",
+  },
 };
 
 export default function FabricsPage() {
@@ -17,6 +33,7 @@ export default function FabricsPage() {
         title="Grey Shirting & Circular Knitted Fabrics"
         description="Exclusively grey (unfinished) bulk fabric supply engineered for garment manufacturers, apparel brands, and wholesale converters across India."
         currentPage="Fabrics"
+        path="/fabrics"
       />
       <Suspense
         fallback={

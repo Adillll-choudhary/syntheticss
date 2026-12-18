@@ -23,7 +23,8 @@ export function CompanyLogo({
         alt={COMPANY_INFO.name}
         width={771}
         height={251}
-        priority
+        sizes="180px"
+        loading="eager"
         className="h-10 w-auto object-contain sm:h-11"
       />
     </div>

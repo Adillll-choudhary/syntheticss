@@ -13,9 +13,9 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <CompanyLogo variant="dark" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300/85">
-              Established in 2000, Radhe Radhe Synthetics Pvt. Ltd. exclusively
-              manufactures and supplies grey (unfinished) shirting and circular
-              knitted fabrics across 124 machines in Bhiwandi.
+              Established in 2000, Radhe Radhe Synthetics Pvt. Ltd.
+              manufactures unfinished grey shirting and circular knitted fabrics
+              across 100 looms and 24 circular knitting machines in Bhiwandi.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
@@ -62,17 +62,31 @@ export function SiteFooter() {
             </h3>
             <div className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300/85">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7BA83B]" />
-              <div>
+              <address className="not-italic">
                 <span className="font-semibold text-white">Mumbai: </span>
-                {COMPANY_INFO.headOffice.address}
-              </div>
+                <a
+                  href={COMPANY_INFO.headOffice.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/20 underline-offset-2 transition-colors hover:text-white hover:decoration-[#94C947]"
+                >
+                  {COMPANY_INFO.headOffice.address}
+                </a>
+              </address>
             </div>
             <div className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300/85">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7BA83B]" />
-              <div>
+              <address className="not-italic">
                 <span className="font-semibold text-white">Bhiwandi Mill: </span>
-                {COMPANY_INFO.manufacturingUnit.address}
-              </div>
+                <a
+                  href={COMPANY_INFO.manufacturingUnit.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/20 underline-offset-2 transition-colors hover:text-white hover:decoration-[#94C947]"
+                >
+                  {COMPANY_INFO.manufacturingUnit.address}
+                </a>
+              </address>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
               <Mail className="h-4 w-4 shrink-0 text-[#1B6B88]" />
@@ -85,7 +99,12 @@ export function SiteFooter() {
             </div>
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
               <Phone className="h-4 w-4 shrink-0 text-[#1B6B88]" />
-              <span className="font-mono">{COMPANY_INFO.phonePlaceholder}</span>
+              <a
+                href={COMPANY_INFO.telHref}
+                className="font-mono hover:text-white"
+              >
+                {COMPANY_INFO.phoneDisplay}
+              </a>
             </div>
           </div>
         </div>

@@ -18,7 +18,13 @@ export function CapacityMarquee() {
     >
       <div className="animate-ticker items-center">
         {[0, 1].map((dup) => (
-          <div key={dup} className="flex shrink-0 items-center">
+          <div
+            key={dup}
+            aria-hidden={dup === 1 ? "true" : undefined}
+            className={`flex shrink-0 items-center ${
+              dup === 1 ? "motion-reduce:hidden" : ""
+            }`}
+          >
             {TICKER_ITEMS.map((item) => (
               <div
                 key={`${dup}-${item}`}

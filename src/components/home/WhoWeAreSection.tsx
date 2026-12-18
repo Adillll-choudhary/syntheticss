@@ -19,13 +19,13 @@ export function WhoWeAreSection() {
 
           <h2 className="mt-6 max-w-5xl font-heading text-2xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.18]">
             <span className="text-[#0B1F3A]">
-              Radhe Radhe Synthetics is a premier textile manufacturer from
-              Bhiwandi &amp; Mumbai.{" "}
+              Radhe Radhe Synthetics Pvt. Ltd. is a B2B grey fabric manufacturer
+              founded in 2000 in Bhiwandi &amp; Mumbai.{" "}
             </span>
             <span className="text-[#64748B]">
-              Since 2000, we have exclusively manufactured and supplied grey
-              (unfinished) woven shirting and circular knitted fabrics for bulk
-              procurement.
+              We supply exclusively grey (unfinished) woven shirting and
+              circular knitted fabrics across 100 looms and 24 knitting machines
+              for garment manufacturers and wholesale converters.
             </span>
           </h2>
         </Reveal>

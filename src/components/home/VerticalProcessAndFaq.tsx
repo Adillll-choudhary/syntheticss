@@ -8,7 +8,7 @@ import { Reveal } from "@/components/MotionPrimitives";
 
 export function VerticalProcessAndFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const topFaqs = FAQ_ITEMS.slice(0, 4);
+  const topFaqs = FAQ_ITEMS;
 
   return (
     <>
@@ -87,6 +87,7 @@ export function VerticalProcessAndFaq() {
               <div className="mt-6 space-y-3">
                 {topFaqs.map((item, idx) => {
                   const isOpen = openIndex === idx;
+                  const panelId = `home-faq-panel-${idx}`;
                   return (
                     <div
                       key={item.question}
@@ -96,6 +97,7 @@ export function VerticalProcessAndFaq() {
                         type="button"
                         onClick={() => setOpenIndex(isOpen ? null : idx)}
                         aria-expanded={isOpen}
+                        aria-controls={panelId}
                         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                       >
                         <span className="font-heading text-sm font-bold text-[#0B1F3A] sm:text-base">
@@ -107,11 +109,19 @@ export function VerticalProcessAndFaq() {
                           }`}
                         />
                       </button>
-                      {isOpen && (
-                        <div className="border-t border-[#E2E6EB] bg-[#F7F7F5]/65 px-5 py-3.5 text-sm leading-relaxed text-[#64748B]">
-                          {item.answer}
+                      <div
+                        id={panelId}
+                        aria-hidden={!isOpen}
+                        className={`grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="border-t border-[#E2E6EB] bg-[#F7F7F5]/65 px-5 py-3.5 text-sm leading-relaxed text-[#64748B]">
+                            {item.answer}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })}
@@ -125,12 +135,11 @@ export function VerticalProcessAndFaq() {
                   Direct Mill Desk
                 </span>
                 <h3 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                  Ready to source grey (unfinished) shirting or knits?
+                  Ready to source grey shirting or circular knits?
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  Request grey fabric swatches, monthly capacity slots, or bulk
-                  pricing. Delivery timelines depend on order size and fabric
-                  specifications.
+                  Request fabric swatches, monthly capacity slots, or bulk mill
+                  pricing directly from our Goregaon East &amp; Bhiwandi team.
                 </p>
 
                 <div className="mt-6 space-y-2 border-y border-white/12 py-4 font-mono text-xs text-slate-200">
@@ -148,7 +157,21 @@ export function VerticalProcessAndFaq() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Email</span>
-                    <span className="truncate">{COMPANY_INFO.primaryEmail}</span>
+                    <a
+                      href={`mailto:${COMPANY_INFO.primaryEmail}`}
+                      className="truncate hover:text-white"
+                    >
+                      {COMPANY_INFO.primaryEmail}
+                    </a>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Phone / WhatsApp</span>
+                    <a
+                      href={COMPANY_INFO.telHref}
+                      className="hover:text-[#94C947]"
+                    >
+                      {COMPANY_INFO.phoneDisplay}
+                    </a>
                   </div>
                 </div>
 

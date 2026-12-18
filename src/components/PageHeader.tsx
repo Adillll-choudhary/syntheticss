@@ -1,12 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 interface PageHeaderProps {
   pillLabel: string;
   title: string;
   description: string;
   currentPage: string;
+  path?: string;
 }
 
 export function PageHeader({
@@ -14,9 +16,11 @@ export function PageHeader({
   title,
   description,
   currentPage,
+  path,
 }: PageHeaderProps) {
   return (
     <section className="relative overflow-hidden border-b border-white/10 bg-[#0B1F3A] py-14 text-white sm:py-18">
+      {path && <BreadcrumbStructuredData currentPage={currentPage} path={path} />}
       <div
         className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(27,107,136,0.28),transparent_55%)]"
         aria-hidden="true"

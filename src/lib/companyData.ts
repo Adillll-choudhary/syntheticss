@@ -3,24 +3,36 @@ export type FabricCategory =
   | "Polyester Knits"
   | "Cotton Fabrics";
 
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://radheradhesynthetics.in";
+
 export const COMPANY_INFO = {
   name: "Radhe Radhe Synthetics Pvt. Ltd.",
   shortName: "Radhe Radhe Synthetics",
+  siteUrl: SITE_URL,
   established: 2000,
+  founder: "Mr. Manakchand Rameshwar Agarwal",
+  director: "Mr. Hitesh Agarwal",
   primaryEmail: "Radheradhesynthetics@gmail.com",
   secondaryEmail: "info@radheradhesynthetics.in",
-  phonePlaceholder: "[INSERT_CLIENT_PHONE_NUMBER]",
+  phoneDisplay: "+91 9769665899",
+  schemaTelephone: "+91-97696-65899",
+  telHref: "tel:+919769665899",
   whatsappHref:
-    "https://wa.me/?text=Hello%20Radhe%20Radhe%20Synthetics%2C%20I%20would%20like%20to%20request%20a%20bulk%20grey%20fabric%20quote.",
+    "https://wa.me/919769665899?text=Hello%20Radhe%20Radhe%20Synthetics%2C%20I%20would%20like%20to%20request%20a%20bulk%20grey%20fabric%20quote.",
   headOffice: {
     label: "Head Office (Mumbai)",
     address:
       "5th Floor, Office No. 508, Accord Classic, Village Pahadi Eksar, Next to Anupam Theatre, Goregaon East, Mumbai – 400063",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=5th+Floor+Office+No+508+Accord+Classic+Village+Pahadi+Eksar+Goregaon+East+Mumbai+400063",
   },
   manufacturingUnit: {
     label: "Manufacturing Unit (Bhiwandi)",
     address:
       "Survey No. 22/27, Gala No. 1, Warghede Compound (Near Laxmi Compound), Opposite Indian Oil Petrol Pump, Shelar, Bhiwandi-Wada Road, Khoni, Bhiwandi, Thane, Maharashtra – 421308",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Warghede+Compound+Shelar+Bhiwandi+Wada+Road+Khoni+Bhiwandi+Thane+Maharashtra+421308",
   },
 } as const;
 
@@ -212,7 +224,7 @@ export const LEGACY_MILESTONES = [
     year: "2018–Present",
     title: "Circular Knitting & Modern Scale",
     description:
-      "Under third-generation Director Mr. Hitesh Agarwal, integrated 24 circular knitting machines (Wellknit, Pai Lung, Bai Yuan, Welltex, Unitex) delivering 124-machine scale.",
+      "Under third-generation Director Mr. Hitesh Agarwal, integrated 24 circular knitting machines (Wellknit, Pai Lung, Bai Yuan, Welltex, Unitex) alongside 100 Sulzer & Rapier weaving looms.",
   },
 ] as const;
 
@@ -256,31 +268,31 @@ export const FAQ_ITEMS = [
   {
     question: "Do you supply grey (unfinished) fabrics only?",
     answer:
-      "Yes. Radhe Radhe Synthetics Pvt. Ltd. exclusively manufactures and supplies grey (unfinished) fabrics—both woven grey shirting and circular grey knitted fabrics in polyester and cotton. We do not supply dyed, printed, bleached, or finished fabrics.",
+      "Yes. Radhe Radhe Synthetics Pvt. Ltd. exclusively manufactures and supplies grey (unfinished) woven shirting and circular knitted fabrics in polyester and cotton. Founded in 2000, the mill operates purely in loom-state and raw circular-knit production for garment manufacturers and wholesale converters—we do not supply dyed, printed, bleached, or finished textiles.",
   },
   {
     question: "What are your minimum order quantities (MOQs)?",
     answer:
-      "Our minimum order quantity is 500 kg for Woven Grey Shirting Fabrics and 1 Tonne minimum for Grey Circular Knitted Fabrics (Polyester and Cotton).",
+      "Radhe Radhe Synthetics Pvt. Ltd. maintains a minimum order quantity (MOQ) of 500 kg for Woven Grey Shirting Fabrics and 1 Tonne minimum for Grey Circular Knitted Fabrics across polyester and cotton constructions. Both MOQs are structured for recurring B2B procurement by garment manufacturers, activewear brands, and wholesale textile converters.",
   },
   {
-    question: "What are your delivery timelines?",
+    question: "What is your monthly production capacity and machine setup?",
     answer:
-      "Delivery timelines depend on order size and fabric specifications. Please share your target quantity and weave or knit construction for an accurate dispatch schedule.",
+      "Across its Bhiwandi manufacturing unit, Radhe Radhe Synthetics Pvt. Ltd. operates 100 weaving looms (Sulzer PU looms and Rapier SM-93) producing 3.5–4 lakh metres of grey shirting monthly, alongside 24 circular knitting machines (Wellknit, Pai Lung, Bai Yuan, Welltex, and Unitex) delivering 50–60 tonnes of Single and Double Jersey grey knits monthly.",
   },
   {
-    question: "What is your monthly production capacity?",
+    question: "Where are your manufacturing unit and head office located?",
     answer:
-      "Across our Bhiwandi facility, our 100 weaving looms produce 3.5–4 Lakh metres of grey shirting per month, while our 24 circular knitting machines deliver 50–60 tonnes of grey knitted fabric every month.",
+      "Radhe Radhe Synthetics Pvt. Ltd. operates its corporate Head Office in Goregaon East, Mumbai (5th Floor, Office No. 508, Accord Classic, Village Pahadi Eksar, Next to Anupam Theatre, Mumbai – 400063) and its integrated weaving and circular knitting Manufacturing Unit in Bhiwandi (Survey No. 22/27, Gala No. 1, Warghede Compound, Shelar, Khoni, Thane – 421308).",
   },
   {
-    question: "How can we request grey fabric samples or place a bulk order?",
+    question: "What is your typical delivery lead time?",
     answer:
-      "Submit your requirements through our Contact page inquiry form, email Radheradhesynthetics@gmail.com, or message us directly on WhatsApp with your fabric construction, blend, GSM or reed-pick specs, and target monthly volume.",
+      "Delivery timelines at Radhe Radhe Synthetics Pvt. Ltd. depend on order size and fabric specifications. Dispatch schedules vary according to weave or circular knit construction, yarn availability, and monthly mill allocation across our 100 Bhiwandi weaving looms and 24 circular knitting machines, so buyers should share target volume for exact dates.",
   },
   {
-    question: "Can we visit your Bhiwandi mill or Mumbai head office?",
+    question: "How can bulk buyers request a quote or fabric sample?",
     answer:
-      "Yes. Buyers and merchandising teams are welcome to inspect grey fabric swatches at our Goregaon East, Mumbai head office or schedule a mill floor walkthrough at our Bhiwandi manufacturing unit.",
+      "Bulk buyers can request grey fabric swatches or quotations from Radhe Radhe Synthetics Pvt. Ltd. by contacting our sales desk via WhatsApp or phone at +91 9769665899, emailing Radheradhesynthetics@gmail.com, or submitting order requirements through our Contact page inquiry form with fabric category, fiber blend, and estimated monthly volume.",
   },
 ] as const;

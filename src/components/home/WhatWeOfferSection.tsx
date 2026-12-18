@@ -9,7 +9,7 @@ const OFFER_CARDS = [
     title: "Woven Grey Shirting (Unfinished)",
     meta: "100 Sulzer PU & Rapier SM-93 Looms • MOQ 500 kg",
     summary:
-      "3.5–4 Lakh metres monthly in unfinished grey polyester & cotton shirting. Delivery timelines depend on order size and fabric specifications.",
+      "3.5–4 Lakh metres monthly in plain, twill, dobby, and fancy grey polyester & cotton shirting.",
     image: "/images/grey-shirting-rolls.webp",
     href: "/fabrics?division=weaving",
   },
@@ -17,7 +17,7 @@ const OFFER_CARDS = [
     title: "Grey Circular Knitted Fabrics",
     meta: "24 Circular Machines • MOQ 1 Tonne Min",
     summary:
-      "50–60 tonnes monthly in unfinished Single Jersey & Double Jersey grey knits. Delivery timelines depend on order size and fabric specifications.",
+      "50–60 tonnes monthly in Single Jersey, Double Jersey, interlock, and performance grey knits.",
     image: "/images/knitted-fabric-textiles.webp",
     href: "/fabrics?division=knitting",
   },
@@ -25,7 +25,7 @@ const OFFER_CARDS = [
     title: "Bhiwandi Mill & Custom Grey Bulk",
     meta: "124 Total Machines • Wellknit, Pai Lung, Bai Yuan",
     summary:
-      "Exclusively grey (unfinished) fabric allocations with custom GSM/reed-pick runs and 4-stage inspection.",
+      "Exclusively grey (unfinished) fabric allocations with custom specification runs and mill quality checks.",
     image: "/images/circular-knitting-cones.webp",
     href: "/infrastructure",
   },
@@ -47,7 +47,7 @@ export function WhatWeOfferSection() {
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-relaxed text-[#64748B]">
+            <p className="max-w-md text-sm leading-relaxed text-[#64748B] lg:hidden">
               We exclusively manufacture grey (unfinished) shirting and circular
               knitted fabrics across 124 looms and knitting machines calibrated
               for consistent GSM and reed-pick accuracy.
@@ -55,9 +55,13 @@ export function WhatWeOfferSection() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-2">
           {OFFER_CARDS.map((card, idx) => (
-            <Reveal key={card.title} delay={idx * 0.06}>
+            <Reveal
+              key={card.title}
+              delay={idx * 0.06}
+              className={idx === 2 ? "lg:hidden" : ""}
+            >
               <Link
                 href={card.href}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E6EB] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#1B6B88]/40 hover:shadow-md"
@@ -67,7 +71,7 @@ export function WhatWeOfferSection() {
                     src={card.image}
                     alt={card.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 50vw"
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

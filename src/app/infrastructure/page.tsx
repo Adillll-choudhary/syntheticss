@@ -7,14 +7,29 @@ import {
   COMPANY_INFO,
   INFRASTRUCTURE_DIVISIONS,
   QUALITY_PILLARS,
+  SITE_URL,
 } from "@/lib/companyData";
 import { PageHeader } from "@/components/PageHeader";
 import { ParallaxImageBox, Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Bhiwandi Infrastructure & Machinery",
+  title: "Bhiwandi Weaving & Knitting Mill Setup",
   description:
-    "124 total production machines in Bhiwandi: 100 Sulzer PU & Rapier SM-93 weaving looms plus 24 Wellknit, Pai Lung, Bai Yuan, Welltex & Unitex circular knitting machines.",
+    "100 Sulzer PU & Rapier SM-93 weaving looms plus 24 Wellknit, Pai Lung, Bai Yuan, Welltex & Unitex circular knitting machines in Bhiwandi.",
+  alternates: { canonical: "/infrastructure" },
+  openGraph: {
+    title: "Bhiwandi Weaving & Knitting Mill Setup | Radhe Radhe Synthetics",
+    description:
+      "100 Sulzer PU & Rapier SM-93 looms and 24 circular knitting machines producing grey fabrics at bulk scale.",
+    url: `${SITE_URL}/infrastructure`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bhiwandi Weaving & Knitting Mill Setup | Radhe Radhe Synthetics",
+    description:
+      "100 Sulzer PU & Rapier SM-93 looms and 24 circular knitting machines producing grey fabrics at bulk scale.",
+  },
 };
 
 export default function InfrastructurePage() {
@@ -23,8 +38,9 @@ export default function InfrastructurePage() {
       <PageHeader
         pillLabel="Bhiwandi Manufacturing Campus"
         title="Built for Volume, Consistency & On-Time Delivery."
-        description="A unified 124-machine manufacturing floor in Bhiwandi combining high-speed European projectile/rapier weaving with multi-gauge circular knitting."
+        description="A unified Bhiwandi manufacturing floor combining 100 European projectile/rapier weaving looms with 24 multi-gauge circular knitting machines."
         currentPage="Infrastructure"
+        path="/infrastructure"
       />
 
       {/* Visual Mill Overview */}
@@ -163,7 +179,7 @@ export default function InfrastructurePage() {
                 Mill Quality Control
               </span>
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
-                4-Stage Quality Assurance Protocol
+                Mill Quality Assurance Process
               </h2>
             </div>
           </Reveal>

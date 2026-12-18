@@ -2,25 +2,42 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { COMPANY_INFO } from "@/lib/companyData";
+import { COMPANY_INFO, SITE_URL } from "@/lib/companyData";
 import { PageHeader } from "@/components/PageHeader";
 import { FaqAccordionClient } from "@/components/pages/FaqAccordionClient";
 import { Reveal } from "@/components/MotionPrimitives";
+import { FaqStructuredData } from "@/components/StructuredData";
 
 export const metadata: Metadata = {
-  title: "Procurement FAQ",
+  title: "Grey Fabric Procurement FAQ",
   description:
-    "Answers to B2B textile buyer questions on minimum order quantities (500 kg shirting, 1 Tonne knits), monthly capacities, sampling, and mill visits.",
+    "Buyer answers on grey (unfinished) fabric MOQs (500 kg shirting, 1 Tonne knits), monthly Bhiwandi capacity, mill visits, and sampling.",
+  alternates: { canonical: "/faq" },
+  openGraph: {
+    title: "Grey Fabric Procurement FAQ | Radhe Radhe Synthetics",
+    description:
+      "MOQs, monthly capacities, Bhiwandi mill setup, and bulk procurement answers for grey fabric buyers.",
+    url: `${SITE_URL}/faq`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Grey Fabric Procurement FAQ | Radhe Radhe Synthetics",
+    description:
+      "MOQs, monthly capacities, Bhiwandi mill setup, and bulk procurement answers for grey fabric buyers.",
+  },
 };
 
 export default function FaqPage() {
   return (
     <>
+      <FaqStructuredData />
       <PageHeader
         pillLabel="Procurement Guide"
         title="Frequently Asked Questions"
         description="Clear specifications on minimum order quantities, monthly capacities, mill visits, and sampling protocols."
         currentPage="FAQ"
+        path="/faq"
       />
 
       <section className="bg-[#F7F7F5] py-16 sm:py-20">
